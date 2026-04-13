@@ -2,110 +2,82 @@
 
 ## 1. Model Name  
 
-Give your model a short, descriptive name.  
-Example: **VibeFinder 1.0**  
+Diesel's Finder 1.0
 
 ---
 
 ## 2. Intended Use  
 
-Describe what your recommender is designed to do and who it is for. 
-
-Prompts:  
-
-- What kind of recommendations does it generate  
-- What assumptions does it make about the user  
-- Is this for real users or classroom exploration  
+This recommender suggests songs that match a user's taste profile based 
+on genre, mood, and numeric features like energy and valence. It assumes 
+the user can describe their preferences in advance. This is a classroom 
+simulation, not a production app. 
 
 ---
 
 ## 3. How the Model Works  
 
-Explain your scoring approach in simple language.  
-
-Prompts:  
-
-- What features of each song are used (genre, energy, mood, etc.)  
-- What user preferences are considered  
-- How does the model turn those into a score  
-- What changes did you make from the starter logic  
-
-Avoid code here. Pretend you are explaining the idea to a friend who does not program.
+The system compares each song to the user's profile and gives it a score. 
+Genre and mood are worth the most — if they match, the song gets bonus 
+points. Features like energy and valence are scored based on how close 
+the song's value is to what the user wants. All songs are then sorted 
+by score and the top 5 are shown.
 
 ---
 
 ## 4. Data  
 
-Describe the dataset the model uses.  
-
-Prompts:  
-
-- How many songs are in the catalog  
-- What genres or moods are represented  
-- Did you add or remove data  
-- Are there parts of musical taste missing in the dataset  
+The catalog has 10 songs. Genres include pop, lofi, rock, jazz, ambient, 
+synthwave, and indie pop. Most genres have only 1-2 songs. No songs were 
+removed. The dataset is missing hip-hop, classical, and R&B entirely.
 
 ---
 
 ## 5. Strengths  
 
-Where does your system seem to work well  
-
-Prompts:  
-
-- User types for which it gives reasonable results  
-- Any patterns you think your scoring captures correctly  
-- Cases where the recommendations matched your intuition  
+The system works well for pop and lofi users since those genres have 
+the most songs. The chill lofi and intense rock profiles both returned 
+results that matched musical intuition — Library Rain and Storm Runner 
+ranked first for those profiles respectively. 
 
 ---
 
 ## 6. Limitations and Bias 
 
 Where the system struggles or behaves unfairly. 
+The system over-relies on genre matching. In the adversarial test (jazz/happy with high energy target), Coffee Shop Stories ranked first despite having energy of 0.37 against a target of 0.90 — a terrible energy fit. The 2.0 genre bonus compensated for this mismatch. The dataset is also small (10 songs), meaning some genres like jazz and ambient have only 1 song each, leaving users with few real alternatives.
 
-Prompts:  
-
-- Features it does not consider  
-- Genres or moods that are underrepresented  
-- Cases where the system overfits to one preference  
-- Ways the scoring might unintentionally favor some users  
 
 ---
 
 ## 7. Evaluation  
 
-How you checked whether the recommender behaved as expected. 
+Three profiles were tested: Chill Lofi, Intense Rock, and an adversarial 
+Jazz profile with conflicting energy preferences. The first two worked as 
+expected. The adversarial profile revealed that genre match can override 
+a poor energy fit, which was surprising.
 
-Prompts:  
-
-- Which user profiles you tested  
-- What you looked for in the recommendations  
-- What surprised you  
-- Any simple tests or comparisons you ran  
-
-No need for numeric metrics unless you created some.
 
 ---
 
 ## 8. Future Work  
 
-Ideas for how you would improve the model next.  
-
-Prompts:  
-
-- Additional features or preferences  
-- Better ways to explain recommendations  
-- Improving diversity among the top results  
-- Handling more complex user tastes  
+1. Expand the dataset to 50+ songs with more genre diversity.
+2. Add collaborative filtering alongside content-based scoring.
+3. Allow users to rate results so weights adjust over time.
 
 ---
 
 ## 9. Personal Reflection  
 
-A few sentences about your experience.  
+Biggest learning moment:
+My biggest learning moment was seeing how the adversarial profile still ranked Coffee Shop Stories #1 even though the energy didn’t match at all. It made me realize how one weight, like genre, can overpower everything else in the system.
 
-Prompts:  
+How AI tools helped (and limits):
+I used Copilot to understand different filtering methods and help suggest weights, but I couldn’t just trust it. I had to actually run my profiles and check if the results made sense.
 
-- What you learned about recommender systems  
-- Something unexpected or interesting you discovered  
-- How this changed the way you think about music recommendation apps  
+What surprised me:
+I was surprised that such a simple algorithm could still feel accurate. The lofi and rock profiles gave really good recommendations just based on basic weighted scoring.
+
+What I’d try next:
+Next, I’d probably expand the dataset and maybe add a feature where users can rate songs so the system can adjust the weights over time.

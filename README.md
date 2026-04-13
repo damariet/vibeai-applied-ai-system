@@ -17,17 +17,22 @@ Replace this paragraph with your own summary of what your version does.
 
 ## How The System Works
 
-Explain your design in plain language.
+Real platforms like Spotify use collaborative filtering to find patterns across millions of users. My version uses content-based filtering — it compares each song's genre, mood, and energy to a user's taste profile and gives each song a score. The highest-scoring songs become the recommendations.
 
-Some prompts to answer:
+In my algorithm, every song is scored out of 6.5 points. A genre match contributes 2.0 points, a mood match adds 1.5 points, and numeric features like energy, valence, and acousticness are evaluated using a closeness formula that rewards songs closest to the user’s preferred values.
 
-- What features does each `Song` use in your system
-  - For example: genre, mood, energy, tempo
-- What information does your `UserProfile` store
-- How does your `Recommender` compute a score for each song
-- How do you choose which songs to recommend
+The system uses five main features: genre, mood, energy, valence, and acousticness. One limitation is that genre carries slightly more weight, so songs within the same genre may rank higher even if songs from other genres better match the user’s mood or energy preferences.
 
-You can include a simple diagram or bullet list if helpful.
+**Algorithm Recipe:**
+- Genre match: +2.0 points (exact match only)
+- Mood match: +1.5 points (exact match only)
+- Energy closeness: up to +1.5 points (1.5 * (1 - abs(song_energy - target_energy)))
+- Valence closeness: up to +1.0 points (1.0 * (1 - abs(song_valence - target_valence)))
+- Acousticness closeness: up to +0.5 points (0.5 * (1 - abs(song_acousticness - target_acousticness)))
+- Max possible score: 6.5 points
+
+**Potential bias:** Genre carries the most weight, so songs from a different genre 
+will rarely outscore pop songs even if their mood and energy are a perfect match.
 
 ---
 
@@ -121,91 +126,50 @@ Give your recommender a name, for example:
 
 ## 2. Intended Use
 
-- What is this system trying to do
-- Who is it for
-
-Example:
-
-> This model suggests 3 to 5 songs from a small catalog based on a user's preferred genre, mood, and energy level. It is for classroom exploration only, not for real users.
+This system recommends up to 5 songs from a small dataset based on a user’s preferences like genre, mood, energy, valence, and acousticness. It’s mainly for learning purposes, not something meant for real-world use.
 
 ---
 
 ## 3. How It Works (Short Explanation)
 
-Describe your scoring logic in plain language.
-
-- What features of each song does it consider
-- What information about the user does it use
-- How does it turn those into a number
-
-Try to avoid code in this section, treat it like an explanation to a non programmer.
-
+The system scores each song by comparing it to the user’s preferences. If the genre matches, it gets 2 points, and if the mood matches, it gets 1.5 points. For energy, valence, and acousticness, it uses a closeness formula — meaning the closer the song is to what the user wants, the more points it earns. After scoring, the songs are ranked and the top 5 are recommended.
 ---
 
 ## 4. Data
 
-Describe your dataset.
-
-- How many songs are in `data/songs.csv`
-- Did you add or remove any songs
-- What kinds of genres or moods are represented
-- Whose taste does this data mostly reflect
+The dataset includes 10 songs from data/songs.csv. It covers genres like pop, lofi, rock, jazz, ambient, synthwave, and indie pop, but most only have 1–2 songs. I didn’t remove any songs. However, it’s missing genres like hip-hop, classical, and R&B, so users who like those won’t get good recommendations.
 
 ---
 
 ## 5. Strengths
 
-Where does your recommender work well
-
-You can think about:
-- Situations where the top results "felt right"
-- Particular user profiles it served well
-- Simplicity or transparency benefits
+The system performs best for genres with more songs, especially pop and lofi. For example, the chill lofi profile correctly ranked Library Rain and Midnight Coding at the top. The intense rock profile also worked well, with Storm Runner coming in first. In those cases, the results felt accurate and matched expectations.
 
 ---
 
 ## 6. Limitations and Bias
 
-Where does your recommender struggle
-
-Some prompts:
-- Does it ignore some genres or moods
-- Does it treat all users as if they have the same taste shape
-- Is it biased toward high energy or one genre by default
-- How could this be unfair if used in a real product
+One big issue is that the system relies too much on genre. In the adversarial test, Coffee Shop Stories ranked #1 for a high-energy jazz profile even though its energy was way too low. The genre bonus made up for that mismatch. Also, the dataset is very small, so genres like jazz and ambient don’t have many options. Another limitation is that tempo isn’t considered at all.
 
 ---
 
 ## 7. Evaluation
 
-How did you check your system
-
-Examples:
-- You tried multiple user profiles and wrote down whether the results matched your expectations
-- You compared your simulation to what a real app like Spotify or YouTube tends to recommend
-- You wrote tests for your scoring logic
-
-You do not need a numeric metric, but if you used one, explain what it measures.
+I tested three profiles: Chill Lofi, Intense Rock, and a Jazz profile designed to break the system. The first two gave results that made sense. The Jazz test exposed a flaw — genre matching could outweigh a bad energy match, which shows bias in how the scoring is set up.
 
 ---
 
 ## 8. Future Work
 
-If you had more time, how would you improve this recommender
+If I kept building this, I would:
 
-Examples:
-
-- Add support for multiple users and "group vibe" recommendations
-- Balance diversity of songs instead of always picking the closest match
-- Use more features, like tempo ranges or lyric themes
+Expand the dataset to at least 50 songs so there’s more variety for each genre
+Add collaborative filtering so it can learn from other users with similar tastes
+Let users rate songs so the system can adjust its weights over time
 
 ---
 
 ## 9. Personal Reflection
 
-A few sentences about what you learned:
-
-- What surprised you about how your system behaved
-- How did building this change how you think about real music recommenders
-- Where do you think human judgment still matters, even if the model seems "smart"
+This project helped me understand that recommendation systems are really just structured scoring systems based on user preferences. I used to think apps like Spotify were way more complex, but at the core it’s still about comparing features and assigning weights. The most interesting part was seeing how the adversarial test broke the system — a low-energy song still ranked first just because of genre. That made me realize how easy it is for bias to show up, even unintentionally. It also showed me that human judgment is still important, because the algorithm can’t always tell when something just doesn’t fit.
 
