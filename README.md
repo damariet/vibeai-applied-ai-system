@@ -43,3 +43,6 @@ Clone the repo:
 ```bash
 git clone https://github.com/damariet/vibeai-applied-ai-system.git
 cd vibeai-applied-ai-system
+
+## 🎥 Demo Video
+[Watch Demo](https://www.loom.com/share/830908450f81407f9b32a96d60408e3b)
