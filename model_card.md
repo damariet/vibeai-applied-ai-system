@@ -1,83 +1,93 @@
-# 🎧 Model Card: Music Recommender Simulation
+# Model Card: VibeAI Applied Music Recommendation System
 
-## 1. Model Name  
+## System Purpose
 
-Diesel's Finder 1.0
+VibeAI recommends songs from a small dataset based on user intent, mood, genre, and listening context.
 
----
+The system is designed as an educational applied AI project. It demonstrates input parsing, content-based scoring, explanations, confidence scoring, and evaluation.
 
-## 2. Intended Use  
+## Intended Use
 
-This recommender suggests songs that match a user's taste profile based 
-on genre, mood, and numeric features like energy and valence. It assumes 
-the user can describe their preferences in advance. This is a classroom 
-simulation, not a production app. 
+This system is intended for:
 
----
+- Learning how recommendation systems work
+- Demonstrating applied AI design
+- Showing explainable scoring logic
+- Building a portfolio-ready AI project
 
-## 3. How the Model Works  
+It is not intended to replace a real commercial music recommender.
 
-The system compares each song to the user's profile and gives it a score. 
-Genre and mood are worth the most — if they match, the song gets bonus 
-points. Features like energy and valence are scored based on how close 
-the song's value is to what the user wants. All songs are then sorted 
-by score and the top 5 are shown.
+## Data
 
----
+The system uses a small CSV dataset of songs with attributes such as:
 
-## 4. Data  
+- Title
+- Artist
+- Genre
+- Mood
+- Energy
+- Tempo
+- Valence
+- Danceability
+- Acousticness
 
-The catalog has 10 songs. Genres include pop, lofi, rock, jazz, ambient, 
-synthwave, and indie pop. Most genres have only 1-2 songs. No songs were 
-removed. The dataset is missing hip-hop, classical, and R&B entirely.
+## How It Works
 
----
+The system converts user input into structured preferences. It then compares each song against those preferences using a weighted scoring formula.
 
-## 5. Strengths  
+Songs receive points for genre match, mood match, energy closeness, valence closeness, and acousticness closeness.
 
-The system works well for pop and lofi users since those genres have 
-the most songs. The chill lofi and intense rock profiles both returned 
-results that matched musical intuition — Library Rain and Storm Runner 
-ranked first for those profiles respectively. 
+The highest-scoring songs are returned as recommendations.
 
----
+## Confidence Scoring
 
-## 6. Limitations and Bias 
+Each recommendation score is converted into a confidence value between 0 and 1.
 
-Where the system struggles or behaves unfairly. 
-The system over-relies on genre matching. In the adversarial test (jazz/happy with high energy target), Coffee Shop Stories ranked first despite having energy of 0.37 against a target of 0.90 — a terrible energy fit. The 2.0 genre bonus compensated for this mismatch. The dataset is also small (10 songs), meaning some genres like jazz and ambient have only 1 song each, leaving users with few real alternatives.
+This helps communicate how strong the match is instead of only returning a song title.
 
+## Strengths
 
----
+VibeAI is explainable because every recommendation includes a reason. It is also easy to test because the scoring rules are transparent.
 
-## 7. Evaluation  
+The system works best when user input maps clearly to supported categories, such as calm study music, gym workout music, jazz, or happy music.
 
-Three profiles were tested: Chill Lofi, Intense Rock, and an adversarial 
-Jazz profile with conflicting energy preferences. The first two worked as 
-expected. The adversarial profile revealed that genre match can override 
-a poor energy fit, which was surprising.
+## Limitations
 
+The dataset is very small and does not include many genres. It may not perform well for unsupported requests like hip-hop, R&B, classical, or country.
 
----
+The system also uses keyword-based input parsing, so it does not fully understand natural language.
 
-## 8. Future Work  
+## Biases
 
-1. Expand the dataset to 50+ songs with more genre diversity.
-2. Add collaborative filtering alongside content-based scoring.
-3. Allow users to rate results so weights adjust over time.
+The system may favor genres that are better represented in the dataset. It may also reflect bias from the scoring weights, such as giving genre and mood more importance than other features.
 
----
+## Misuse Risks
 
-## 9. Personal Reflection  
+The system has low misuse risk because it recommends music. However, it could still create repetitive recommendations or exclude certain music styles if the dataset is not diverse.
 
-Biggest learning moment:
-My biggest learning moment was seeing how the adversarial profile still ranked Coffee Shop Stories #1 even though the energy didn’t match at all. It made me realize how one weight, like genre, can overpower everything else in the system.
+## Guardrails
 
-How AI tools helped (and limits):
-I used Copilot to understand different filtering methods and help suggest weights, but I couldn’t just trust it. I had to actually run my profiles and check if the results made sense.
+The project includes safer CSV loading to prevent crashes from missing or malformed numeric fields. It also uses confidence scoring and evaluation testing to make the system easier to inspect.
 
-What surprised me:
-I was surprised that such a simple algorithm could still feel accurate. The lofi and rock profiles gave really good recommendations just based on basic weighted scoring.
+## Reliability Testing
 
-What I’d try next:
-Next, I’d probably expand the dataset and maybe add a feature where users can rate songs so the system can adjust the weights over time.
+The evaluation script tests multiple user scenarios and reports pass/fail results and average confidence.
+
+Test scenarios include:
+
+- Calm study music
+- Gym workout music
+- Jazz relaxation
+- Default happy music
+
+## AI Collaboration Reflection
+
+AI helped me organize the project into clearer parts, including the recommender, scoring logic, confidence scoring, and evaluation script.
+
+One helpful AI suggestion was adding confidence scores to make the recommendations easier to interpret. One flawed AI suggestion was assuming every dataset column would always exist, which caused a CSV loading error. I fixed this by adding safer data handling.
+
+## What I Learned
+
+This project taught me that applied AI systems need more than a working output. They need documentation, reliability testing, guardrails, and clear explanations.
+
+I also learned that recommendation systems can show bias through data limitations and scoring weights, even when the project is simple.
